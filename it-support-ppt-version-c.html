@@ -74,7 +74,7 @@
     <div class="subtitle">Version C — with Groq analysis · Activepieces flow · Google Forms + Sheets + Drive + Gmail + Groq</div>
     <ul>
       <li>Version C = Version B (file upload → email attachment) + a Groq "Ask AI" step</li>
-      <li>Groq is advisory only; the deterministic Code steps still validate and win</li>
+      <li>Groq is advisory only; the deterministic Code steps still validate and win — but its analysis (status, coordinator note, missing requirements) appears in the IT email</li>
     </ul>
     <div class="footer-note">Slide 1 / 4</div>
   </div>
@@ -107,7 +107,7 @@
     <div class="subtitle">a. Make a flowchart</div>
     <div class="answer">A simple flow chart of Version C is available: <a class="flowchart-link" href="version-c-flowchart.html">version-c-flowchart.html</a></div>
     <ul>
-      <li>Version C steps: trigger → Groq "Ask AI" (new) → read tickets → generate ticket ID + file ID → download supporting file (if uploaded) → build IT email with attachment (fetch file bytes from the Drive signed URL) → send IT email (with attachment) → record ticket in tracker → send employee confirmation.</li>
+      <li>Version C steps: trigger → Groq "Ask AI" (new) → read tickets → generate ticket ID + file ID → download supporting file (if uploaded) → build IT email with attachment (fetch file bytes from the Drive signed URL; append the Groq AI analysis, coordinator note and missing requirements) → send IT email (with attachment) → record ticket in tracker → send employee confirmation.</li>
     </ul>
     <div class="footer-note">Slide 3 / 4</div>
   </div>
@@ -117,7 +117,7 @@
     <h2>Final Review (The "So What")</h2>
     <div class="subtitle">a. AI/Automation Enhancement</div>
     <div class="answer"><b>Which part of the workflow can be improved by AI?</b><br>
-    The new Groq "Ask AI" step — semantic analysis of the form answers (completeness, meaningful description, a coordinator summary).</div>
+    The new Groq "Ask AI" step — semantic analysis of the form answers (completeness, meaningful description, a coordinator summary), whose result is added to the IT notification email.</div>
     <div class="section-title">How does AI make this step better compared to a simple rule-based automation?</div>
     <ul>
       <li>Rules only match fixed patterns; they cannot judge meaning — e.g., whether a synopsis is meaningful, whether information is missing, or write a natural coordinator summary.</li>

@@ -62,7 +62,7 @@
   <div class="arrow"></div>
 
   <div class="n">2</div>
-  <div class="node"><h3>Groq – Ask AI (new)</h3><p>Analyzes the form answers; returns JSON: submission_status, complete, missing_requirements, coordinator_summary (advisory only)</p></div>
+  <div class="node"><h3>Groq – Ask AI (new)</h3><p>Analyzes the form answers; returns JSON: submission_status, complete, missing_requirements, coordinator_summary. Its summary is added to the IT email (advisory only)</p></div>
   <div class="arrow"></div>
 
   <div class="n">3</div>
@@ -78,7 +78,7 @@
   <div class="arrow"></div>
 
   <div class="n">6</div>
-  <div class="node"><h3>Code — Fetch file bytes from the signed URL, build MIME attachment + base64url raw</h3><p>fetch()s the Drive signed URL → file bytes → MIME with original filename → it_raw / emp_raw (base64url)</p></div>
+  <div class="node"><h3>Code — Fetch file bytes from the signed URL, build MIME attachment + base64url raw</h3><p>fetch()s the Drive signed URL → file bytes → MIME with original filename → it_raw / emp_raw (base64url). Appends Groq's AI analysis, coordinator note and missing requirements to the IT email</p></div>
   <div class="arrow"></div>
 
   <div class="n">7</div>
@@ -94,7 +94,7 @@
   <div class="arrow"></div>
 
   <div class="node end"><h3>End</h3><p>Emails sent (IT + employee) · ticket tracked in Sheets · file attached if uploaded</p></div>
-  <div class="note">Note: the file upload question is optional. When no file is uploaded, step 5 is skipped and the emails are sent without an attachment (continueOnFailure is enabled). Groq is advisory only.</div>
+  <div class="note">Note: the file upload question is optional. When no file is uploaded, step 5 is skipped and the emails are sent without an attachment (continueOnFailure is enabled). Groq is advisory only: its analysis is added to the IT email but never overrides the deterministic steps.</div>
 </div>
 </body>
 </html>
