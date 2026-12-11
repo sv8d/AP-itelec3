@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IT Support Ticket Automation — Flowchart</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg,#eef2f7,#c9d6e5); min-height:100vh; display:flex; justify-content:center; padding:36px 16px; margin:0; }
+  .page { max-width:760px; width:100%; background:#fff; border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.18); padding:36px; }
+  h1 { color:#1e3c72; font-size:24px; margin-bottom:4px; }
+  .sub { color:#5a6b8c; font-size:13px; margin-bottom:28px; }
+  .node { border:2px solid #3b6fd4; background:#eef3fb; border-radius:12px; padding:13px 18px; text-align:center; max-width:560px; margin:0 auto; }
+  .node h3 { margin:0 0 5px; font-size:15px; color:#1e3c72; }
+  .node p { margin:0; font-size:12px; color:#44587e; }
+  .start { background:#e8f5e9; border-color:#2e7d32; }
+  .start h3 { color:#1b5e20; }
+  .end { background:#fff8e1; border-color:#f9a825; }
+  .end h3 { color:#8d6e00; }
+  .arrow { width:2px; height:26px; background:#7a8db0; margin:0 auto; position:relative; }
+  .arrow::after { content:''; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); border-left:7px solid transparent; border-right:7px solid transparent; border-top:8px solid #7a8db0; }
+  .n { color:#9aa9c2; font-size:11px; text-align:center; margin:0 0 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>IT Support Ticket Automation — Flowchart</h1>
+  <div class="sub">Activepieces · Google Forms → Sheets → Gmail</div>
+  <div class="n">1</div>
+  <div class="node start"><h3>Trigger: Google Forms — New Response</h3><p>Employee submits IT Support Request Form</p></div>
+  <div class="arrow"></div>
+  <div class="n">2</div>
+  <div class="node"><h3>Google Sheets — Get All Rows</h3><p>Read existing tickets from the tracker</p></div>
+  <div class="arrow"></div>
+  <div class="n">3</div>
+  <div class="node"><h3>Code — Generate Ticket ID</h3><p>IT-YYYY-NNNN (max existing + 1) + email content (base64url)</p></div>
+  <div class="arrow"></div>
+  <div class="n">4</div>
+  <div class="node"><h3>Google Sheets — Add Row</h3><p>12 columns · Status = Open</p></div>
+  <div class="arrow"></div>
+  <div class="n">5</div>
+  <div class="node"><h3>Gmail — IT Notification (sent)</h3><p>Subject: New IT Support Ticket - [ID] - [Title] ([URGENT]/[HIGH PRIORITY])</p></div>
+  <div class="arrow"></div>
+  <div class="n">6</div>
+  <div class="node"><h3>Gmail — Employee Confirmation (sent)</h3><p>Subject: IT Support Request Received - [ID]</p></div>
+  <div class="arrow"></div>
+  <div class="node end"><h3>End</h3><p>Emails sent to IT and employee · ticket tracked in Sheets</p></div>
+</div>
+</body>
+</html>

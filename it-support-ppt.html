@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IT Support Ticket Automation — Presentation</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg,#e8ecf3,#d0d9e6);
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px;
+  }
+  .deck {
+    max-width:1020px; width:100%;
+    background:#fff; border-radius:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.22);
+    overflow:hidden;
+  }
+  .slide {
+    display:none;
+    padding:56px 72px;
+    min-height:720px;
+    position:relative;
+  }
+  .slide.active { display:block; }
+  .slide h2 {
+    color:#1e3c72; font-size:42px; font-weight:700;
+    margin:0 0 12px; line-height:1.15;
+  }
+  .slide .subtitle {
+    color:#4a5a78; font-size:20px;
+    margin-bottom:40px; font-style:italic;
+  }
+  .slide ul {
+    margin:10px 0 0; padding-left:30px;
+    font-size:20px; color:#2a2f3a; line-height:2;
+  }
+  .slide li { margin-bottom:10px; }
+  .slide li::marker { color:#3b6fd4; }
+  .slide .section-title {
+    color:#1b5e20; font-size:24px; font-weight:600;
+    margin:34px 0 8px;
+  }
+  .slide .section-title:first-of-type { margin-top:0; }
+  .slide .answer {
+    background:#eef4ff; border-left:6px solid #3b6fd4;
+    padding:18px 24px; border-radius:14px;
+    font-size:20px; color:#1e3c72; line-height:1.8;
+    margin:16px 0;
+  }
+  .slide .answer b { color:#16305e; }
+  .slide .flowchart-link {
+    display:inline-block; margin-top:16px;
+    padding:16px 30px;
+    background:#eef3fb; border:2px solid #3b6fd4; border-radius:14px;
+    color:#1e3c72; font-size:17px; text-decoration:none;
+  }
+  .slide .flowchart-link:hover { background:#dce7f8; }
+  .slide .footer-note {
+    position:absolute; bottom:20px; right:32px;
+    font-size:15px; color:#8a99b8;
+  }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding:16px 28px; background:#f7f9fc; border-top:1px solid #e2e8f0; }
+  .nav .btn { padding:14px 32px; border:none; border-radius:10px; background:#3b6fd4; color:#fff; font-size:17px; cursor:pointer; }
+  .nav .btn:disabled { background:#c3cede; cursor:default; }
+  .nav .counter { font-size:16px; color:#5a6b8c; }
+</style>
+</head>
+<body>
+<div class="deck">
+  <!-- Slide 1: Title -->
+  <div class="slide active" id="s1">
+    <h2>IT Support Ticket Automation</h2>
+    <div class="subtitle">Version B — with attachment · Activepieces flow · Google Forms + Sheets + Drive + Gmail</div>
+    <ul>
+      <li>Version B: Google Form (with file upload) → tracker row → IT email (with attachment) + employee confirmation</li>
+    </ul>
+    <div class="footer-note">Slide 1 / 4</div>
+  </div>
+
+  <!-- Slide 2: Identify Your Problem (The "Why") -->
+  <div class="slide" id="s2">
+    <h2>Identify Your Problem (The "Why")</h2>
+    <div class="subtitle">Why this automation exists</div>
+    <div class="section-title">a. Problem to solve</div>
+    <ul>
+      <li>Manual IT support handling (chat/phone/verbal) is scattered and untracked.</li>
+      <li>Requests do not automatically become ticket rows, notifications, or tracked records.</li>
+    </ul>
+    <div class="section-title">b. The trigger (the start)</div>
+    <ul>
+      <li>Employee submits the Google Form (Version B: "IT Support Request Form (With Attachment)"), via the "New Response" trigger.</li>
+    </ul>
+    <div class="section-title">c. The goal (end)</div>
+    <ul>
+      <li>Each submission produces a tracker row (status Open) with a generated ticket ID (IT-YYYY-NNNN).</li>
+      <li>Two emails are sent: the IT notification and the employee confirmation.</li>
+      <li>Version B: the email includes the uploaded file as a real attachment.</li>
+    </ul>
+    <div class="footer-note">Slide 2 / 4</div>
+  </div>
+
+  <!-- Slide 3: Design Your Workflow (The "How") -->
+  <div class="slide" id="s3">
+    <h2>Design Your Workflow (The "How")</h2>
+    <div class="subtitle">a. Make a flowchart</div>
+    <div class="answer">A simple flow chart of Version B (with attachment) is available: <a class="flowchart-link" href="version-b-flowchart.html">version-b-flowchart.html</a></div>
+    <ul>
+      <li>Version B steps: trigger → read tickets → generate ticket ID + file ID → download supporting file (if uploaded) → build IT email with attachment (fetch file bytes from the Drive signed URL) → send IT email (with attachment) → record ticket in tracker → send employee confirmation.</li>
+    </ul>
+    <div class="footer-note">Slide 3 / 4</div>
+  </div>
+
+  <!-- Slide 4: Final Review (The "So What") -->
+  <div class="slide" id="s4">
+    <h2>Final Review (The "So What")</h2>
+    <div class="subtitle">a. AI/Automation Enhancement</div>
+    <div class="answer"><b>Which part of the workflow can be improved by AI?</b><br>
+    The Code steps that interpret form answers and build email content (subject lines, ticket IDs, email bodies).</div>
+    <div class="section-title">How does AI make this step better compared to a simple rule-based automation?</div>
+    <ul>
+      <li>Rules only match fixed patterns; they cannot judge meaning — e.g., whether a synopsis is meaningful, whether information is missing, or write a natural coordinator summary.</li>
+      <li>AI adds semantic judgment, while the deterministic Code step still validates required fields and can override the AI.</li>
+      <li>Result: AI provides judgment and natural drafting; rules provide safety and correctness.</li>
+    </ul>
+    <div class="section-title">b. Time/Effort Saved</div>
+    <ul>
+      <li>Each submission replaces manual steps (create ticket in the sheet, draft/send 2 emails) — roughly 5–10 minutes saved per submission.</li>
+      <li>Example: 5 submissions/week × 5–10 min = 25–50 minutes saved per week.</li>
+    </ul>
+    <div class="footer-note">Slide 4 / 4</div>
+  </div>
+
+  <div class="nav">
+    <button class="btn" id="prev" disabled>‹ Previous</button>
+    <span class="counter" id="counter">1 / 4</span>
+    <button class="btn" id="next">Next ›</button>
+  </div>
+</div>
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let idx = 0;
+  const counter = document.getElementById('counter');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  function show(i) {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('active', k === idx); });
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    prev.disabled = idx === 0;
+  }
+  next.addEventListener('click', () => show(idx + 1));
+  prev.addEventListener('click', () => show(idx - 1));
+</script>
+</body>
+</html>
