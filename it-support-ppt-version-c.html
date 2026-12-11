@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>IT Support Ticket Automation — Version C Presentation</title>
+<title>IT Support Ticket Automation — Presentation</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -71,10 +71,10 @@
   <!-- Slide 1: Title -->
   <div class="slide active" id="s1">
     <h2>IT Support Ticket Automation</h2>
-    <div class="subtitle">Version C — with Groq analysis · Activepieces flow · Google Forms + Sheets + Drive + Gmail + Groq</div>
+    <div class="subtitle">AI-powered IT support automation · Activepieces · Google Forms + Sheets + Drive + Gmail + Groq</div>
     <ul>
-      <li>Version C = Version B (file upload → email attachment) + a Groq "Ask AI" step</li>
-      <li>Groq is advisory only; the deterministic Code steps still validate and win — but its analysis (status, coordinator note, missing requirements) appears in the IT email</li>
+      <li>Every IT request becomes a tracked ticket, an IT notification email with the attached file, and an employee confirmation</li>
+      <li>A Groq "Ask AI" step analyzes each request; its analysis appears in the IT email, while the Code steps still validate and win</li>
     </ul>
     <div class="footer-note">Slide 1 / 4</div>
   </div>
@@ -90,13 +90,13 @@
     </ul>
     <div class="section-title">b. The trigger (the start)</div>
     <ul>
-      <li>Employee submits the Version B form (with file upload), via the "New Response" trigger.</li>
+      <li>Employee submits the IT support form (with optional file upload), via the "New Response" trigger.</li>
     </ul>
     <div class="section-title">c. The goal (end)</div>
     <ul>
       <li>Each submission produces a tracker row (status Open) with a generated ticket ID (IT-YYYY-NNNN).</li>
       <li>Two emails are sent: the IT notification and the employee confirmation.</li>
-      <li>The email includes the uploaded file as a real attachment (Version B behavior, unchanged).</li>
+      <li>The email includes the uploaded file as a real attachment.</li>
     </ul>
     <div class="footer-note">Slide 2 / 4</div>
   </div>
@@ -105,9 +105,9 @@
   <div class="slide" id="s3">
     <h2>Design Your Workflow (The "How")</h2>
     <div class="subtitle">a. Make a flowchart</div>
-    <div class="answer">A simple flow chart of Version C is available: <a class="flowchart-link" href="version-c-flowchart.html">version-c-flowchart.html</a></div>
+    <div class="answer">A simple flow chart of the automation is available: <a class="flowchart-link" href="version-c-flowchart.html">version-c-flowchart.html</a></div>
     <ul>
-      <li>Version C steps: trigger → Groq "Ask AI" (new) → read tickets → generate ticket ID + file ID → download supporting file (if uploaded) → build IT email with attachment (fetch file bytes from the Drive signed URL; append the Groq AI analysis, coordinator note and missing requirements) → send IT email (with attachment) → record ticket in tracker → send employee confirmation.</li>
+      <li>Automation steps: trigger → Groq "Ask AI" → read tickets → generate ticket ID + file ID → download supporting file (if uploaded) → build IT email with attachment (fetch file bytes from the Drive signed URL; append the Groq AI analysis, coordinator note and missing requirements) → send IT email (with attachment) → record ticket in tracker → send employee confirmation.</li>
     </ul>
     <div class="footer-note">Slide 3 / 4</div>
   </div>
@@ -117,7 +117,7 @@
     <h2>Final Review (The "So What")</h2>
     <div class="subtitle">a. AI/Automation Enhancement</div>
     <div class="answer"><b>Which part of the workflow can be improved by AI?</b><br>
-    The new Groq "Ask AI" step — semantic analysis of the form answers (completeness, meaningful description, a coordinator summary), whose result is added to the IT notification email.</div>
+    The Groq "Ask AI" step — semantic analysis of the form answers (completeness, meaningful description, a coordinator summary), whose result is added to the IT notification email.</div>
     <div class="section-title">How does AI make this step better compared to a simple rule-based automation?</div>
     <ul>
       <li>Rules only match fixed patterns; they cannot judge meaning — e.g., whether a synopsis is meaningful, whether information is missing, or write a natural coordinator summary.</li>
