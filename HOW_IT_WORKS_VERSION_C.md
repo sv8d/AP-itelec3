@@ -3,6 +3,15 @@
 ## Problem → Solution
 Manual IT request handling (messaging/verbal) → centralized, automated ticket pipeline.
 
+## Live Components
+| Item | Value |
+|---|---|
+| Flow | **IT Support Ticket Processing (Version C — Groq Analysis)** — `py0KT4UvjKqzP513052PA` |
+| Published version | `giEXSG4eqhyveWNzL725x` (ENABLED, LOCKED, valid) |
+| Form | IT Support Request Form (With Attachment) — `1N51n7PUHCSOozglpuq1ummMCYn7jCdwVq6I7v8rAeOs` |
+| Tracker | IT Support Ticket Tracker (With Attachment) — `1-eq5TiQDM1EVpCisCvLOafEucB58RDXxDjp4cngTdmI` |
+| AI step | Groq `ask-ai` (`@activepieces/piece-groq` 0.6.2, model `openai/gpt-oss-120b`, connection `ag7iiCdiYT2kQXwlr8pPf`) |
+
 ## Architecture
 
 ```
@@ -21,6 +30,7 @@ Google Drive "Download File" (only if a file was uploaded; returns a signed URL 
 Code: fetch file bytes from the signed URL, base64-encode, build MIME attachment + email raws
         ↓
 Google Sheets "Add Row" → Tracker (status = Open)
+        ↳ on failure: Code (build alert email) → Gmail (alert to IT)
         ↓
 Gmail: IT notification (sent, with attachment if any)
         ↓
@@ -78,6 +88,7 @@ Gmail: Employee confirmation (sent)
 4. Groq is **advisory only**: the deterministic Code steps (ticket ID generation, email building) still validate and win.
 5. The Groq analysis is still put to use: the IT notification email gets an `AI analysis` line plus the coordinator summary and missing requirements, so the AI's judgment is visible to IT without overriding anything.
 6. The rest of the Version B pipeline (Drive download, MIME attachment, Gmail sends) is unchanged.
+7. The ledger write ("Record ticket in tracker") keeps continue-on-failure, but its Failure branch sends an alert email with the ticket details, so a failed write is never silent.
 
 ## Plain-Language Walkthrough (no automation background needed)
 
@@ -150,6 +161,7 @@ Every step passes its result to the next, like a relay race — and the AI note 
 ## Why This Design
 - Groq adds semantic judgment (completeness, summary) but does not override deterministic validation.
 - Native pieces only (Google Forms, Sheets, Drive, Gmail, Groq) — no extra services.
-- Deterministic ID generation from the tracker avoids random collisions (verified increment up to `IT-2026-0004`).
+- Deterministic ID generation from the tracker avoids random collisions (verified increment up to `IT-2026-0013`).
+- Continue-on-failure keeps the run finishing (the employee always gets a receipt), while the Failure-branch alert on the ledger write covers the one step whose failure would otherwise be silent.
 - Emails are sent after explicit user approval; drafts were used during testing.
 - All data is visible in one sheet for IT tracking.
