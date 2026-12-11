@@ -107,7 +107,7 @@
     <div class="subtitle">a. Make a flowchart</div>
     <div class="answer">A simple flow chart of the automation is available: <a class="flowchart-link" href="version-c-flowchart.html">version-c-flowchart.html</a></div>
     <ul>
-      <li>Automation steps: trigger → Groq "Ask AI" → read tickets → generate ticket ID + file ID → download supporting file (if uploaded) → build IT email with attachment (fetch file bytes from the Drive signed URL; append the Groq AI analysis, coordinator note and missing requirements) → send IT email (with attachment) → record ticket in tracker → send employee confirmation.</li>
+      <li>Automation steps: trigger → Groq "Ask AI" → read tickets → generate ticket ID + file ID → download supporting file (if uploaded) → build IT email with attachment (fetch file bytes from the Drive signed URL; append the Groq AI analysis, coordinator note and missing requirements) → send IT email (with attachment) → record ticket in tracker (alert email if the ledger write fails) → send employee confirmation.</li>
     </ul>
     <div class="footer-note">Slide 3 / 4</div>
   </div>

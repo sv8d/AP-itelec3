@@ -48,7 +48,7 @@
 | Item | Value |
 |---|---|
 | Flow | **IT Support Ticket Processing (Version C — Groq Analysis)** — `py0KT4UvjKqzP513052PA` |
-| Published version | `GafCOaD1QK106o8djKZQQ` (ENABLED, LOCKED, valid) |
+| Published version | `giEXSG4eqhyveWNzL725x` (ENABLED, LOCKED, valid) |
 | Form | Version B form (with attachment) — `1N51n7PUHCSOozglpuq1ummMCYn7jCdwVq6I7v8rAeOs` (same as Version B) |
 | Tracker | Same as Version B — `1-eq5TiQDM1EVpCisCvLOafEucB58RDXxDjp4cngTdmI` |
 | Groq step | Piece `@activepieces/piece-groq` v0.6.2, action `ask-ai`, model `openai/gpt-oss-120b`, connection `ag7iiCdiYT2kQXwlr8pPf` |
@@ -70,6 +70,7 @@
 - Groq output quirk: it returns `[{ "Think": null, "Content": "<JSON string>" }]`, so the JSON is read from `output[0].Content`.
 - **Groq output is wired into the IT email**: step_4 ("Build IT email with attachment") receives `groq: {{groq['output']}}` and appends to the IT notification body: `AI analysis: <submission_status>` (always), `Coordinator note: <coordinator_summary>` (when non-empty), and `Missing requirements: <list>` (when non-empty) — both with and without an attachment. If Groq fails or returns invalid JSON, the email is sent unchanged (the try/catch ignores it).
 - The Groq prompt requires `coordinator_summary` to be 1–2 sentences and never empty, so the note is always visible in the email.
+- **Failure alert on the ledger write:** "Record ticket in tracker" keeps `continueOnFailure`, but its Failure branch now runs `alert_code` (Code: builds a base64url alert email with the ticket ID/title/employee/priority) → `alert_send` (Gmail Custom API): if the Google Sheets row fails, an alert email `[ALERT] Ticket not recorded in tracker: <ID>` is sent to `itsimonemakinano@gmail.com`, then the flow continues to the employee confirmation.
 - The rest of the Version B pipeline (Drive download, MIME attachment, Gmail sends) is unchanged.
 
 ### Testing status

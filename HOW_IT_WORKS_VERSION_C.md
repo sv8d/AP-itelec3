@@ -65,6 +65,7 @@ Gmail: Employee confirmation (sent)
 
 ### 8. Add Row — Google Sheets
 - 12 columns: Ticket ID, Date Submitted, Employee Name, Employee Email, Department, Issue Category, Issue Title, Issue Description, Priority, Device, Status (`Open`), Last Updated.
+- `continueOnFailure` is enabled: if the sheet write fails, the flow continues to the employee confirmation. To avoid a silent loss, the Failure branch runs `alert_code` (Code: builds a base64url alert email from step_2's ticket/title/employee/priority) → `alert_send` (Gmail Custom API): you receive `[ALERT] Ticket not recorded in tracker: <ID>` so the ticket can be recorded manually.
 
 ### 9. Gmail – Custom API Call (actual send) — Employee confirmation
 - POST `https://gmail.googleapis.com/gmail/v1/users/me/messages/send`
@@ -135,6 +136,7 @@ This hands the finished IT email to Gmail and actually sends it to `itsimonemaki
 ### Step 8 — Record ticket in tracker (Google Sheets)
 **Writing in the ledger.**
 A new row is added to the spreadsheet: Ticket ID, date, employee, email, department, category, title, description, priority, device, status `Open`, last updated. Now the ticket officially exists and can be followed.
+If the ledger write fails, the flow doesn't stop (the employee still gets the receipt) — but an **alert email** is sent to you with the ticket details so you can record it by hand.
 
 ### Step 9 — Send employee confirmation (Gmail)
 **The receipt for the customer.**

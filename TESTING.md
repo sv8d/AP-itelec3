@@ -61,9 +61,10 @@ Flow: `imyR2xpKuCNZ74kwMIRdo` · Published version: `YkR0kuk670frpZY9m34SX` · S
 - Gmail "Send Email" action did not validate when configured via API; Gmail Custom API Call is used instead.
 
 ### Version C (Groq analysis) — ✅ built, published, logic unit-tested
-- Flow `py0KT4UvjKqzP513052PA`, published version `GafCOaD1QK106o8djKZQQ` (ENABLED, LOCKED, valid).
+- Flow `py0KT4UvjKqzP513052PA`, published version `giEXSG4eqhyveWNzL725x` (ENABLED, LOCKED, valid).
 - Steps: trigger → Groq "Ask AI (Groq)" → Read existing tickets → Generate Ticket ID → Download supporting file → Build IT email with attachment → Send IT notification → Record ticket in tracker → Send employee confirmation.
 - Groq step: piece `@activepieces/piece-groq` v0.6.2, action `ask-ai`, model `openai/gpt-oss-120b`, connection `ag7iiCdiYT2kQXwlr8pPf` (confirmed present).
 - Groq is advisory only: the deterministic Code steps still validate and win. Its analysis is appended to the IT notification email body (step_4 input `groq: {{groq['output']}}`): `AI analysis: <status>` always, `Coordinator note` and `Missing requirements` when non-empty.
 - Observed in a real run (`AMcSCVpDR6gOXLRDnkFl6`, ticket IT-2026-0009): Groq returned `Complete` with an empty summary, so nothing was appended (fixed: prompt now forces a non-empty summary and the AI analysis line is always added).
 - step_4 logic unit-tested locally with a mock Groq output. No end-to-end run yet on the final version.
+- Ledger-write failure alert added: step_6's Failure branch runs `alert_code` (builds the alert email) → `alert_send` (Gmail sends `[ALERT] Ticket not recorded in tracker: <ID>` to itsimonemakinano@gmail.com); the b64url encoder in `alert_code` was verified against `btoa` output.
